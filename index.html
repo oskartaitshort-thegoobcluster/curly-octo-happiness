@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Game Hub</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- HACKER BOOT SCREEN -->
+<div id="boot">
+  <div class="matrix">
+    <p id="binary">011001010</p>
+  </div>
+</div>
+
+<!-- MAIN UI -->
+<div id="app">
+
+  <header>
+    <img src="https://i.imgur.com/GSJbXh5.png" class="logo">
+    <h1>GAME HUB</h1>
+
+    <input type="text" id="search" placeholder="search...">
+  </header>
+
+  <nav>
+    <button onclick="filter('all')">ALL</button>
+    <button onclick="filter('arcade')">ARCADE</button>
+    <button onclick="filter('puzzle')">PUZZLE</button>
+    <button onclick="filter('action')">ACTION</button>
+  </nav>
+
+  <main class="grid">
+
+    <div class="card arcade">
+      <div class="thumb"></div>
+      <h3>Game</h3>
+      <a href="#">PLAY</a>
+    </div>
+
+    <div class="card puzzle">
+      <div class="thumb"></div>
+      <h3>Game</h3>
+      <a href="#">PLAY</a>
+    </div>
+
+    <div class="card action">
+      <div class="thumb"></div>
+      <h3>Game</h3>
+      <a href="#">PLAY</a>
+    </div>
+
+  </main>
+
+</div>
+
+<script>
+const boot = document.getElementById("boot");
+const app = document.getElementById("app");
+const binary = document.getElementById("binary");
+
+// fake hacker animation
+let i = 0;
+const code = ["011001010", "010101001", "111000101", "101010101", "010110010"];
+
+setInterval(() => {
+  binary.textContent = code[i % code.length];
+  i++;
+}, 150);
+
+// fade into site
+setTimeout(() => {
+  boot.style.opacity = "0";
+  setTimeout(() => {
+    boot.style.display = "none";
+    app.style.opacity = "1";
+  }, 1000);
+}, 2500);
+
+// search
+document.getElementById("search").addEventListener("input", function () {
+  const v = this.value.toLowerCase();
+  document.querySelectorAll(".card").forEach(c => {
+    c.style.display = c.innerText.toLowerCase().includes(v) ? "block" : "none";
+  });
+});
+
+function filter(type) {
+  document.querySelectorAll(".card").forEach(c => {
+    c.style.display = (type === "all" || c.classList.contains(type)) ? "block" : "none";
+  });
+}
+</script>
+
+</body>
+</html>
